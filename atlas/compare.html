@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>对照室 · 微城游记</title><link rel="stylesheet" href="museum.css">
+<style>
+header{border-bottom:1px solid var(--line)}
+#chooser{width:100%;display:flex;gap:0;overflow:auto;border-bottom:1px solid var(--line);scrollbar-width:none}#chooser::-webkit-scrollbar{display:none}
+#chooser a{flex:1;text-align:center;min-width:64px;padding:17px 9px;font-size:14px;border-bottom:3px solid transparent}
+#chooser a.on{border-color:var(--terra);font-weight:700;color:var(--terra)}
+section{margin-top:28px}
+h1{font-size:clamp(26px,3vw,44px)}
+small{color:var(--terra)}
+.tabs{flex-wrap:wrap;gap:20px}
+#panels{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+figure img,dialog img,.plate img{display:block;width:100%}
+figure button{display:block;width:100%;cursor:zoom-in;overflow:hidden;border-radius:5px;background:#e4decf}
+figure img{aspect-ratio:32/21;object-fit:contain}
+figcaption{margin-top:9px;font:600 16px var(--serif);display:flex;justify-content:space-between;gap:8px}
+figcaption a{font:13px -apple-system,sans-serif;color:var(--terra)}
+.note{font-size:13px;color:var(--soft);line-height:1.65;margin-top:11px}
+h3{font-size:21px}
+#study{display:grid;grid-template-columns:1.1fr 1fr;gap:5%}
+.plate{border:0;border-radius:5px;overflow:hidden;width:100%;display:block;cursor:zoom-in}
+#study h3{margin:13px 0}
+#study p{margin:0 0 11px}
+.tour{display:grid;grid-template-columns:repeat(2,1fr);gap:7px 15px;margin:14px 0}
+.tour a{border-bottom:1px solid var(--line);padding:6px 0;font-size:14px;display:flex;justify-content:space-between}
+.tour a:after{content:'↗';font-size:13px;color:var(--terra)}
+dialog{padding:0;border:0;background:transparent;color:white;overflow:visible;max-width:96vw}
+dialog img{width:auto;max-width:94vw;max-height:86vh;border-radius:4px}
+dialog::backdrop{background:#0b1014ed}dialog button{position:absolute;top:8px;right:9px;line-height:1;font-size:25px;background:#142224bb;color:white;border:1px solid #fff9;border-radius:50%;width:42px;height:42px}
+dialog button:hover{color:white;background:#89220e}
+@media(max-width:840px){#study{grid-template-columns:100%;gap:22px}.bar{flex-direction:column;align-items:start;gap:12px}#panels{gap:10px}figcaption{font-size:14px;flex-wrap:wrap}.tabs{gap:15px}}
+@media(max-width:610px){#panels{grid-template-columns:1fr;gap:16px 10px}#panels figure:nth-child(2){grid-column:1/-1;grid-row:1}figcaption{font-size:13px}#chooser a{padding:12px 6px;min-width:57px}section{margin-top:22px}th,td{padding:7px 2px;font-size:13px}.tabs{gap:17px}.brand{white-space:nowrap}header{gap:10px}.pill{padding:8px 14px;font-size:13px}}
+</style>
+<header class="wrap"><a class="brand" href="./">← 微城游记</a><nav><a href="../guangzhou/">珠江入画 ↗</a><a class="pill" id="enter"></a></nav></header>
+<main class="wrap">
+<div id="chooser"></div>
+<section><div class="bar"><div><small id="number"></small><h1 id="title"></h1></div><div id="views" class="tabs"></div></div>
+<div id="panels"></div>
+<div class="note" id="legend"></div></section>
+<section id="study"><div><h3>动作与路线</h3><button class="plate" id="seq"></button><p class="note">横向看三个时刻，依次是主角特写、第二个故事与跟拍。点击画面放大。</p></div><div id="scenes"></div></section>
+<footer><a href="./#collection">返回十五城图录</a><a href="#" id="next"></a></footer>
+</main>
+<dialog><img alt="放大查看"><button aria-label="关闭大图">×</button></dialog>
+<script src="atlas.js"></script><script>
+const $=q=>document.querySelector(q),views=[['全景','',0,'overview'],['夜景','night',1,'overview'],['街区','district',2,'street'],['人物','story',4,'walk'],['特写','detail',3,'tea']]
+const currentLook=()=>Math.max(0,views.findIndex(v=>v[1]===new URLSearchParams(location.search).get('look')))
+let mode=currentLook(),c
+function panel(title,image,url,label){
+ return '<figure><button data-image="'+image+'"><img src="plates/'+image+'.webp" alt="'+title+'"></button><figcaption><span>'+title+'</span>'+(url?'<a href="'+url+'">'+label+' ↗</a>':'')+'</figcaption></figure>'
+}
+function show(){
+ const [,k,n,match]=views[mode],base='../'+c.id+'/',params=k==='night'?'?env=night':k?'?view='+k:''
+ $('#panels').innerHTML=panel('广州 · '+['珠江入画','珠江夜景','沿街骑楼','街前合影','茶楼饮茶'][mode],'gz'+n,'../guangzhou/?view='+match,mode===1?'进入后选夜景':'走进广州')+panel(c.name+' · '+c.title,c.id+(k?'-'+k:''),base+params,'进入场景')
+ $('#legend').textContent='点击画面放大。'+(mode>1?'走进两座城市的街区，看看沿街的店铺、当地的手艺和人们的日常。':'两座微缩城市均为实时渲染取景，保留各自的视角。')
+ document.querySelectorAll('#views button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+}
+function centerActive(){
+ const bar=$('#chooser'),active=$('#chooser .on');bar.scrollLeft=active.offsetLeft-bar.offsetLeft-bar.clientWidth/2+active.clientWidth/2
+}
+window.addEventListener('resize',centerActive)
+function change(){
+ c=cities.find(t=>t.id===location.hash.slice(1))||cities[4]
+ let next=cities[(c.i+1)%15],base='../'+c.id+'/'
+ $('#chooser').innerHTML=cities.map(t=>'<a href="#'+t.id+'" '+(t===c?'class=on aria-current=page':'')+'>'+t.name+'</a>').join('')
+ centerActive()
+ $('#enter').href=base;$('#enter').textContent='走进'+c.name+' ↗'
+ $('#number').textContent='对照室　／　'+c.en
+ $('#title').textContent=c.name+' · '+c.title
+ $('#seq').dataset.image=c.id+'-sequence';$('#seq').innerHTML='<img alt="'+c.name+'动作三时刻" src="plates/'+c.id+'-sequence.webp">'
+ $('#scenes').innerHTML='<h3>走进'+c.name+'</h3><p>'+c.notes+'</p><div class="tour">'+Object.entries(c.views).map(([k,v])=>'<a href="'+base+'?view='+k+'">'+v[0]+'</a>').join('')+'</div><div class="spread"><button class="index" data-image="'+c.id+'-sheet">查看完整分镜 ↗</button><a class="size" download="'+c.name+' · '+c.title+'.html" href="'+base+'">下载 '+c.kb+' KiB ↓</a></div>'
+ $('#next').textContent='下一城　'+next.name+' →';$('#next').href='#'+next.id
+ show()
+}
+$('#views').innerHTML=views.map(v=>'<button>'+v[0]+'</button>').join('')
+document.querySelectorAll('#views button').forEach((b,i)=>b.onclick=()=>{
+ mode=i
+ const url=new URL(location.href)
+ if(i)url.searchParams.set('look',views[i][1]);else url.searchParams.delete('look')
+ if(location.protocol!=='file:')history.replaceState(null,'',url)
+ show()
+})
+const modal=$('dialog')
+document.addEventListener('click',e=>{const b=e.target.closest('[data-image]');if(b){$('dialog img').src='plates/'+b.dataset.image+'.webp';modal.showModal()}})
+modal.onclick=()=>modal.close()
+window.onhashchange=()=>{if(location.protocol!=='file:')mode=currentLook();change();scrollTo(0,0)}
+change()
+</script></html>

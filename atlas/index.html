@@ -1,163 +1,79 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb">
-<title>微城游记 · 十五座掌上城</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23ae422a'/%3E%3C/svg%3E">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>微城游记 · 第三辑 · TinyCity</title><meta name="description" content="独立探索十五座原生 WebGL2 微缩城市。走进水巷与市集，跟随车船，切换昼夜，下载离线 HTML。"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="museum.css">
 <style>
-*{box-sizing:border-box}body{color:#1c302e;background:#f6f3eb;font:15px/1.5 system-ui,"PingFang SC",sans-serif;margin:auto;width:min(92%,1480px);--serif:"Songti SC","STSong","Noto Serif CJK SC",serif;--rust:#ac422e}
-a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #cb7533;outline-offset:4px}button{font:inherit;background:none;color:inherit;border:0;cursor:pointer}
-h1,h2,p{margin:0}svg{width:20px;vertical-align:middle}
-header,.line,.top,section,nav,.title,.under,.save,.tools,footer{display:flex;align-items:center}
-header,section,.line,footer{justify-content:space-between}header{height:72px;border-bottom:1px solid #aaa99d}
-.top{font:650 14px/1.2 system-ui;gap:12px;letter-spacing:2px}
-.symbol{height:36px;width:38px;color:var(--rust)}
-.eyebrow,small,.folio{font:11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
-.eyebrow{font-size:12px;color:#776e5c}
-section{padding:48px 0 32px;align-items:end;gap:22px}
-h1{font:700 clamp(45px,5.4vw,78px)/1.18 var(--serif);letter-spacing:.075em;display:flex;align-items:center;gap:15px}
-h1 span{display:inline-block;color:var(--rust);border:1px solid currentColor;font:600 15px/1.1 var(--serif);padding:6px 4px;letter-spacing:.07em;writing-mode:vertical-rl;border-radius:4px;transform:rotate(5deg);box-shadow:inset 0 0 0 2px #f6f3eb,inset 0 0 0 3px currentColor}
-p{color:#655f57;margin-top:16px;letter-spacing:.045em}nav{gap:22px;white-space:nowrap}nav button{padding:6px 2px;color:#6a6f66;border-bottom:2px solid transparent;font-weight:540}nav sup{margin-left:4px;font:11px monospace}nav button[aria-pressed=true]{border-color:currentColor;color:var(--rust)}
-main{display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(18px,2vw,34px)}
-.cover{isolation:isolate;position:relative;display:block;overflow:hidden;background:#18203b;border-radius:7px;line-height:0}
-.cover img{width:100%;height:auto;aspect-ratio:1200/788;transition:transform .6s ease}
-.cover:hover img,.cover:focus-visible img{transform:scale(1.08)}
-small,.cover span{position:absolute;color:#fff4d7;left:18px;top:17px;font-size:11px;text-shadow:0 1px 4px #141638}
-.cover span{left:auto;right:16px;top:auto;bottom:13px;font-size:13px;opacity:0;transform:translateX(-6px);transition:all .24s}
-.cover:hover span,.cover:focus-visible span{opacity:1;transform:translateX(0)}
-h2{font:700 28px/1.3 var(--serif);letter-spacing:.07em}.line{padding:13px 0 6px;gap:5px}.title{font:500 17px/1.2 var(--serif);gap:11px;white-space:nowrap}
-em{width:1px;height:15px;transform:rotate(20deg);background:#9e9785}
-.save{font:12px ui-monospace,monospace;gap:5px;color:#655f50;padding:10px 2px;white-space:nowrap}.save svg{width:16px}
-.under{gap:10px;font-size:13px;color:#696b61}i{background:#a6a699;width:3px;height:3px;border-radius:50%}
-.save:hover,.title:hover,.under a:hover,button:hover{color:var(--rust)}
-footer{border-top:1px solid #b7b2a7;margin:50px 0 32px;padding-top:22px;color:#6d6a60;font-size:13px;gap:14px;flex-wrap:wrap}
-@media(max-width:1030px){main{grid-template-columns:repeat(2,1fr)}h2{font-size:24px}.title{font-size:16px;gap:9px}nav{gap:14px}}
-@media(max-width:830px){section{flex-direction:column;align-items:start;padding:30px 0 21px}header{height:59px}nav{gap:26px}p{font-size:14px}}
-@media(max-width:675px){body{width:90%}main{grid-template-columns:1fr;gap:26px}.eyebrow{font-size:10px;letter-spacing:.08em}.top{font-size:12px;gap:6px}.symbol{width:32px}small{font-size:10px}p{margin-top:11px;line-height:1.7}h1 span{font-size:11px}.line{padding:9px 0 2px}.under{font-size:12px;gap:7px}section{gap:13px}footer{margin-top:32px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.bundle{color:var(--rust);font-size:13px;padding:10px 0;font-weight:600}.bundle:hover,.top:hover{color:var(--rust);text-decoration:underline}
-@media(max-width:420px){.bundle{font-size:12px}.top{letter-spacing:0}}
-</style></head><body>
-<header><a href="../" aria-label="返回 TinyCity 首页" class="top"><svg class="symbol" viewBox="0 0 42 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="m2 24 19 10 19-10v5L21 39 2 29ZM6 23V12l8-4 6 3m-6-3v17m-8-13 8 5 6-3m0 12V5l7-4 7 4v15M20 5l7 4 7-4m-7 4v13m-3 5 7-4-4-2-7 4z"/></svg>TinyCity 首页</a><a class="bundle" download="微城游记-十五城.zip" href="./tinycity-15.zip">下载十五城 ZIP · 4.57 MB ↓</a></header>
-<section><div><h1>微城游记<span>十五城</span></h1><p>转动一座城，搭一程电车，走进街角的小店。</p></div>
-<nav aria-label="筛选城市"><button data-mode="all" aria-pressed="true">全部<sup>15</sup></button><button data-mode="zh" aria-pressed="false">国内<sup>10</sup></button><button data-mode="world" aria-pressed="false">海外<sup>05</sup></button></nav></section>
-<main><article data-region="zh">
- <a class="cover" href="../beijing/" aria-label="进入北京 · 金瓦映丹宸">
- <img src="./plates/beijing.jpg" width="1200" height="788" alt="北京微缩全景" >
- <small>01 ／ Beijing</small><span>走进北京 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../beijing/"><h2>北京</h2><em></em>金瓦映丹宸</a>
- <a title="保存离线 HTML" aria-label="下载北京单文件 HTML" class="save" data-bytes="184871" data-sha="06b5b63b8ed2bbbad54890b39b58588f57be16f021a2b598a4c240324df1fbc2" download="北京·金瓦映丹宸.html" href="../beijing/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 181 KiB</a></div>
- <div class="under"><a href="../beijing/?view=site0">天坛 · 祈年殿</a><i></i><a href="../beijing/?view=craft">景泰蓝工坊</a><i></i><a href="../beijing/?view=local">烤鸭</a></div></article><article data-region="zh">
- <a class="cover" href="../xian/" aria-label="进入西安 · 长安灯市">
- <img src="./plates/xian.jpg" width="1200" height="788" alt="西安微缩全景" >
- <small>02 ／ Xi’an</small><span>走进西安 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../xian/"><h2>西安</h2><em></em>长安灯市</a>
- <a title="保存离线 HTML" aria-label="下载西安单文件 HTML" class="save" data-bytes="182889" data-sha="d88cb5401c06006eee1fd852c48389896b544645d11cab754a3aca5a69571958" download="西安·长安灯市.html" href="../xian/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 179 KiB</a></div>
- <div class="under"><a href="../xian/?view=site0">大雁塔</a><i></i><a href="../xian/?view=craft">剪纸工坊</a><i></i><a href="../xian/?view=local">油泼面</a></div></article><article data-region="zh">
- <a class="cover" href="../nanjing/" aria-label="进入南京 · 秦淮灯影">
- <img src="./plates/nanjing.jpg" width="1200" height="788" alt="南京微缩全景" >
- <small>03 ／ Nanjing</small><span>走进南京 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../nanjing/"><h2>南京</h2><em></em>秦淮灯影</a>
- <a title="保存离线 HTML" aria-label="下载南京单文件 HTML" class="save" data-bytes="182459" data-sha="2859334f0f5e68486461dbe0f8bf5038961cb630610d0fcd09d9d24a308220a1" download="南京·秦淮灯影.html" href="../nanjing/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 178 KiB</a></div>
- <div class="under"><a href="../nanjing/?view=site0">紫峰大厦</a><i></i><a href="../nanjing/?view=craft">云锦工坊</a><i></i><a href="../nanjing/?view=local">鸭血粉丝</a></div></article><article data-region="zh">
- <a class="cover" href="../suzhou/" aria-label="进入苏州 · 姑苏听雨">
- <img src="./plates/suzhou.jpg" width="1200" height="788" alt="苏州微缩全景" loading="lazy">
- <small>04 ／ Suzhou</small><span>走进苏州 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../suzhou/"><h2>苏州</h2><em></em>姑苏听雨</a>
- <a title="保存离线 HTML" aria-label="下载苏州单文件 HTML" class="save" data-bytes="181685" data-sha="df4e01318c5bf9e44ed229acdaca69d9995ac091f5bb81be429d5209580fec6c" download="苏州·姑苏听雨.html" href="../suzhou/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 177 KiB</a></div>
- <div class="under"><a href="../suzhou/?view=site0">虎丘塔</a><i></i><a href="../suzhou/?view=craft">苏绣工坊</a><i></i><a href="../suzhou/?view=local">桂花糕</a></div></article><article data-region="zh">
- <a class="cover" href="../hangzhou/" aria-label="进入杭州 · 西湖晚钟">
- <img src="./plates/hangzhou.jpg" width="1200" height="788" alt="杭州微缩全景" loading="lazy">
- <small>05 ／ Hangzhou</small><span>走进杭州 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../hangzhou/"><h2>杭州</h2><em></em>西湖晚钟</a>
- <a title="保存离线 HTML" aria-label="下载杭州单文件 HTML" class="save" data-bytes="180599" data-sha="85abe5c9b9f863c0aabf9d4f5e6a93a55f9e20ffeb5fd05a028ff096640ee77f" download="杭州·西湖晚钟.html" href="../hangzhou/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 176 KiB</a></div>
- <div class="under"><a href="../hangzhou/?view=site0">雷峰塔</a><i></i><a href="../hangzhou/?view=craft">竹编工坊</a><i></i><a href="../hangzhou/?view=local">龙井茶</a></div></article><article data-region="zh">
- <a class="cover" href="../chengdu/" aria-label="进入成都 · 锦江茶事">
- <img src="./plates/chengdu.jpg" width="1200" height="788" alt="成都微缩全景" loading="lazy">
- <small>06 ／ Chengdu</small><span>走进成都 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../chengdu/"><h2>成都</h2><em></em>锦江茶事</a>
- <a title="保存离线 HTML" aria-label="下载成都单文件 HTML" class="save" data-bytes="182516" data-sha="013303e35df707d8aadee83fd5b76fa7947bd2e5b9fad78587fbb7b7cdf1aced" download="成都·锦江茶事.html" href="../chengdu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 178 KiB</a></div>
- <div class="under"><a href="../chengdu/?view=site0">天府熊猫塔</a><i></i><a href="../chengdu/?view=craft">蜀锦工坊</a><i></i><a href="../chengdu/?view=local">盖碗茶</a></div></article><article data-region="zh">
- <a class="cover" href="../wuhan/" aria-label="进入武汉 · 江汉飞虹">
- <img src="./plates/wuhan.jpg" width="1200" height="788" alt="武汉微缩全景" loading="lazy">
- <small>07 ／ Wuhan</small><span>走进武汉 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../wuhan/"><h2>武汉</h2><em></em>江汉飞虹</a>
- <a title="保存离线 HTML" aria-label="下载武汉单文件 HTML" class="save" data-bytes="185275" data-sha="278c60be0a27d093455a504fd9f2313369405cac78659f9c1b4e4b24c9ef7e8e" download="武汉·江汉飞虹.html" href="../wuhan/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 181 KiB</a></div>
- <div class="under"><a href="../wuhan/?view=site0">黄鹤楼</a><i></i><a href="../wuhan/?view=craft">漆器工坊</a><i></i><a href="../wuhan/?view=local">热干面</a></div></article><article data-region="zh">
- <a class="cover" href="../shenzhen/" aria-label="进入深圳 · 湾区星海">
- <img src="./plates/shenzhen.jpg" width="1200" height="788" alt="深圳微缩全景" loading="lazy">
- <small>08 ／ Shenzhen</small><span>走进深圳 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../shenzhen/"><h2>深圳</h2><em></em>湾区星海</a>
- <a title="保存离线 HTML" aria-label="下载深圳单文件 HTML" class="save" data-bytes="178485" data-sha="08940fcbeef2783bd001779ed99a685f8fb8dcc606a6ff3494c2891b671c7a3f" download="深圳·湾区星海.html" href="../shenzhen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 174 KiB</a></div>
- <div class="under"><a href="../shenzhen/?view=site0">平安金融中心</a><i></i><a href="../shenzhen/?view=craft">创客工坊</a><i></i><a href="../shenzhen/?view=local">椰子鸡</a></div></article><article data-region="zh">
- <a class="cover" href="../hongkong/" aria-label="进入香港 · 维港霓虹">
- <img src="./plates/hongkong.jpg" width="1200" height="788" alt="香港微缩全景" loading="lazy">
- <small>09 ／ Hong Kong</small><span>走进香港 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../hongkong/"><h2>香港</h2><em></em>维港霓虹</a>
- <a title="保存离线 HTML" aria-label="下载香港单文件 HTML" class="save" data-bytes="182437" data-sha="32b3392b7b0ed62a3954fa778d19f35582edbf52ec95c5914e1b4f7f1de078fc" download="香港·维港霓虹.html" href="../hongkong/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 178 KiB</a></div>
- <div class="under"><a href="../hongkong/?view=site0">中银大厦</a><i></i><a href="../hongkong/?view=craft">霓虹工坊</a><i></i><a href="../hongkong/?view=local">菠萝油</a></div></article><article data-region="zh">
- <a class="cover" href="../qingdao/" aria-label="进入青岛 · 红瓦帆影">
- <img src="./plates/qingdao.jpg" width="1200" height="788" alt="青岛微缩全景" loading="lazy">
- <small>10 ／ Qingdao</small><span>走进青岛 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../qingdao/"><h2>青岛</h2><em></em>红瓦帆影</a>
- <a title="保存离线 HTML" aria-label="下载青岛单文件 HTML" class="save" data-bytes="180662" data-sha="22c83bbcc491d642918642109310f0a47f8763f73a52e3b193d025c0cd334215" download="青岛·红瓦帆影.html" href="../qingdao/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 176 KiB</a></div>
- <div class="under"><a href="../qingdao/?view=site0">五月的风</a><i></i><a href="../qingdao/?view=craft">贝雕工坊</a><i></i><a href="../qingdao/?view=local">海鲜盘</a></div></article><article data-region="world">
- <a class="cover" href="../tokyo/" aria-label="进入东京 · 隅田暮樱">
- <img src="./plates/tokyo.jpg" width="1200" height="788" alt="东京微缩全景" loading="lazy">
- <small>11 ／ Tokyo</small><span>走进东京 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../tokyo/"><h2>东京</h2><em></em>隅田暮樱</a>
- <a title="保存离线 HTML" aria-label="下载东京单文件 HTML" class="save" data-bytes="180957" data-sha="1bcf3a8acff0274f48ec31e43f653eeda2309e63dec2cc48ed0a26cf1971d14f" download="东京·隅田暮樱.html" href="../tokyo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 177 KiB</a></div>
- <div class="under"><a href="../tokyo/?view=site0">东京塔</a><i></i><a href="../tokyo/?view=craft">和纸工坊</a><i></i><a href="../tokyo/?view=local">握寿司</a></div></article><article data-region="world">
- <a class="cover" href="../paris/" aria-label="进入巴黎 · 塞纳金梦">
- <img src="./plates/paris.jpg" width="1200" height="788" alt="巴黎微缩全景" loading="lazy">
- <small>12 ／ Paris</small><span>走进巴黎 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../paris/"><h2>巴黎</h2><em></em>塞纳金梦</a>
- <a title="保存离线 HTML" aria-label="下载巴黎单文件 HTML" class="save" data-bytes="183314" data-sha="fa9c3120a9aac0ded529deb98add674880d0bafc2a7fcdcf4257cf29449d553d" download="巴黎·塞纳金梦.html" href="../paris/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 179 KiB</a></div>
- <div class="under"><a href="../paris/?view=site0">埃菲尔铁塔</a><i></i><a href="../paris/?view=craft">版画工坊</a><i></i><a href="../paris/?view=local">可颂</a></div></article><article data-region="world">
- <a class="cover" href="../london/" aria-label="进入伦敦 · 泰晤士来信">
- <img src="./plates/london.jpg" width="1200" height="788" alt="伦敦微缩全景" loading="lazy">
- <small>13 ／ London</small><span>走进伦敦 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../london/"><h2>伦敦</h2><em></em>泰晤士来信</a>
- <a title="保存离线 HTML" aria-label="下载伦敦单文件 HTML" class="save" data-bytes="179592" data-sha="4547dd1cf4dfc0ffaf849a1662c757d55f65b5d3ed161360e73a270fc8866d73" download="伦敦·泰晤士来信.html" href="../london/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 175 KiB</a></div>
- <div class="under"><a href="../london/?view=site0">伊丽莎白塔</a><i></i><a href="../london/?view=craft">铅印工坊</a><i></i><a href="../london/?view=local">下午茶</a></div></article><article data-region="world">
- <a class="cover" href="../newyork/" aria-label="进入纽约 · 哈德逊微光">
- <img src="./plates/newyork.jpg" width="1200" height="788" alt="纽约微缩全景" loading="lazy">
- <small>14 ／ New York</small><span>走进纽约 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../newyork/"><h2>纽约</h2><em></em>哈德逊微光</a>
- <a title="保存离线 HTML" aria-label="下载纽约单文件 HTML" class="save" data-bytes="180416" data-sha="6adca6b8b1220331d7474001eb09c5de4184c10cb6e1b5b051cc31295631ff4b" download="纽约·哈德逊微光.html" href="../newyork/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 176 KiB</a></div>
- <div class="under"><a href="../newyork/?view=site0">帝国大厦</a><i></i><a href="../newyork/?view=craft">黑胶工坊</a><i></i><a href="../newyork/?view=local">贝果</a></div></article><article data-region="world">
- <a class="cover" href="../sydney/" aria-label="进入悉尼 · 白帆入港">
- <img src="./plates/sydney.jpg" width="1200" height="788" alt="悉尼微缩全景" loading="lazy">
- <small>15 ／ Sydney</small><span>走进悉尼 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
- <div class="line"><a class="title" href="../sydney/"><h2>悉尼</h2><em></em>白帆入港</a>
- <a title="保存离线 HTML" aria-label="下载悉尼单文件 HTML" class="save" data-bytes="180898" data-sha="443c1f95b704eb628e1726b230b0487cd656e739ccbd434aa733718eab64a73b" download="悉尼·白帆入港.html" href="../sydney/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 177 KiB</a></div>
- <div class="under"><a href="../sydney/?view=site0">悉尼歌剧院</a><i></i><a href="../sydney/?view=craft">陶艺工坊</a><i></i><a href="../sydney/?view=local">海岸派</a></div></article></main>
-<footer><div>每座城均可单独下载，离线打开 HTML 即可浏览。地标位置、比例与线路经过艺术化调整。</div><div class="folio">WebGL 2.0　/　GLSL</div></footer>
-<script>
-function filter(id){document.querySelectorAll('article').forEach(a=>a.hidden=id!=='all'&&a.dataset.region!==id);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',id===b.dataset.mode))}
-for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.mode);filter(b.dataset.mode)}
-if(['#world','#zh'].includes(location.hash))filter(location.hash.slice(1))
-
-// Keep the original standalone filename even when a host rewrites /index.html.
-for(const a of document.querySelectorAll('.save')){
- a.addEventListener('click',async e=>{
-  if(!window.isSecureContext||!crypto.subtle||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-  e.preventDefault()
-  if(a.getAttribute('aria-busy')==='true')return
-  const label=a.lastChild,caption=label.textContent
-  a.setAttribute('aria-busy','true')
-  label.textContent=' 校验中'
-  try{
-   const r=await fetch(a.href)
-   if(!r.ok)throw Error()
-   const blob=await r.blob()
-   const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))
-   if(blob.size!==Number(a.dataset.bytes)||Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!==a.dataset.sha)throw Error()
-   const link=document.createElement('a')
-   link.href=URL.createObjectURL(blob);link.download=a.download
-   document.body.append(link);link.click();link.remove()
-   setTimeout(()=>URL.revokeObjectURL(link.href),30000)
-   label.textContent=' 已校验'
-  }catch{label.textContent=' 请重试'}
-  finally{setTimeout(()=>{a.removeAttribute('aria-busy');label.textContent=caption},1750)}
- })
+#feature{background:#11232b;isolation:isolate;position:relative;overflow:hidden;color:#fff9e7}
+#feature img{display:block;position:absolute;right:0;top:0;height:100%;width:auto;max-width:66%;object-fit:cover;object-position:50% 50%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 100%)}
+#feature:after{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg) center / cover;filter:blur(35px) brightness(.57);transform:scale(1.19)}
+#feature:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#111a22b8,transparent 78%)}
+#feature .wrap{min-height:clamp(424px,36vw,640px);display:flex;align-items:center;position:relative}
+#lead{padding:45px 0 68px;width:36%;max-width:470px;text-shadow:0 1px 8px #14252c47}
+#lead small{color:#eae2bc;letter-spacing:.16em;display:flex;gap:15px;align-items:center}
+#lead small:before{content:"";width:26px;height:1px;background:#ebd395}
+h1{font-size:clamp(42px,4.7vw,79px);margin:.26em 0;letter-spacing:.055em}
+#lead p{max-width:26em;font-size:clamp(15px,1.14vw,20px);line-height:1.88;letter-spacing:.035em;color:#fff8e9}
+#enter{display:inline-flex;gap:25px;align-items:center;background:#f9f2dc;color:#192d2c;box-shadow:0 5px 22px #13170f2b;padding:11px 21px;border-radius:40px;font-size:14px;text-shadow:none;margin-top:26px}
+#enter:hover{background:white}
+#turn{position:absolute;bottom:21px;right:0;display:flex;gap:10px;align-items:center}
+#turn button{color:white;border:1px solid #fff9;border-radius:50%;font-size:18px;width:38px;height:38px;line-height:1}
+#turn button:hover{background:#fff2}
+#turn small{margin-right:6px;letter-spacing:.04em}
+#collection{padding-top:42px}
+.switch{position:relative;display:flex;border:1px solid var(--line);border-radius:24px;padding:3px}
+.switch button{font-size:13px;padding:5px 16px;border-radius:18px;color:#616354}
+.switch [aria-pressed=true]{color:#fff;background:#26342f}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 25px;margin-top:25px}
+article{min-width:0}
+.photo{display:block;overflow:hidden;border-radius:5px;position:relative;background:#ede5d4;aspect-ratio:32/21}
+.photo img{width:100%;height:100%;display:block;transition:transform .65s}
+.photo:hover img{transform:scale(1.046)}
+.photo span{position:absolute;bottom:12px;right:12px;background:#13231eca;color:#fff;border-radius:32px;padding:6px 13px;font-size:12px;opacity:0;transition:opacity .2s}
+.photo:hover span,.photo:focus-visible span{opacity:1}
+article .title{gap:8px;margin-top:15px;align-items:baseline}
+article h3{font-size:clamp(22px,1.7vw,30px)}
+article .en{color:#747261;margin-left:9px;font-size:10px}
+article p{color:var(--soft);font-size:14px;margin-top:7px;min-height:3.3em}
+article .links{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);font-size:13px;margin-top:13px;padding-top:11px}
+.links a:first-child{color:var(--terra)}
+.links a:hover{text-decoration:underline}
+article .links b{font-weight:400}
+@media(min-width:1700px){#feature img{right:5%;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}}
+@media(min-width:741px) and (max-width:990px){#feature img{width:65%;height:auto;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 12%);}}@media(max-width:990px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#feature .wrap{min-height:383px}#lead{padding:30px 0 42px}#lead p{font-size:14px}.switch button{padding:5px 12px}}
+@media(max-width:740px){#feature img{width:100%;max-width:none;top:0;height:auto;mask-image:linear-gradient(#000 78%,transparent)}#feature .wrap{min-height:0;display:block;padding-top:58vw}#turn{bottom:22px}#lead{width:100%;padding:0 0 22px}#lead p{font-size:14px;line-height:1.76;max-width:none}h1{font-size:38px;margin:.21em 0}#enter{margin-top:17px;padding:10px 17px}#collection{padding-top:29px}.title{gap:17px}#grid{gap:27px 15px;margin-top:17px}#collection .bar{gap:8px}article .en{display:none}article .links{font-size:12px}article .links b{display:none}}
+@media(max-width:560px){#grid{grid-template-columns:1fr}article p{min-height:0}article .en,article .links b{display:inline}}
+.bundle{color:var(--terra);font-weight:600}
+@media(max-width:740px){.browse,.bundle span{display:none}nav{gap:14px}header{gap:6px}}
+@media(max-width:365px){.brand svg,nav svg{display:none}}
+</style>
+<header class="wrap"><a class="brand" href="../" aria-label="返回 TinyCity 首页"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#ad4229" d="m18 0 17 10v20L18 40 1 30V10z"/><path d="m5 27 13 8 13-8M7 23v-8l5-3v14m4 2V9l4-3v25m4-5V16l5 3v4" fill="none" stroke="#fff8df" stroke-width="2"/></svg><span>微城游记<small>Tiny City · III</small></span></a><nav><a class="browse" href="#collection">十五城</a><a class="bundle" href="tinycity-15.zip" download="微城游记-第三辑-十五城.zip">下载十五城<span> ZIP · 812 KiB</span> ↓</a><a id="pair" href="compare#hangzhou">对照室 <svg viewBox="0 0 16 16"><path d="M2 14 14 2M2 2h12v12" stroke-width="1.5"/></svg></a></nav></header>
+<section id="feature"><img id="mainImage" alt=""><div class="wrap"><div id="lead" aria-live="polite"></div><div id="turn"><small></small><button aria-label="上一城">←</button><button aria-label="下一城">→</button></div></div></section>
+<main class="wrap" id="collection"><div class="bar"><div class="title"><h2>城市图录</h2><div class="tabs" id="area"><button>全部 15</button><button>国内 10</button><button>海外 5</button></div></div><div class="switch" id="look"><button>全景</button><button>夜色</button><button>街巷</button><button>手艺</button><button>日常</button></div></div><noscript><p><a href="../beijing/">北京 · 金瓦映丹宸</a></p><p><a href="../xian/">西安 · 长安灯市</a></p><p><a href="../nanjing/">南京 · 秦淮灯影</a></p><p><a href="../suzhou/">苏州 · 姑苏听雨</a></p><p><a href="../hangzhou/">杭州 · 西湖晚钟</a></p><p><a href="../chengdu/">成都 · 锦江茶事</a></p><p><a href="../wuhan/">武汉 · 江汉飞虹</a></p><p><a href="../shenzhen/">深圳 · 湾区星海</a></p><p><a href="../hongkong/">香港 · 维港霓虹</a></p><p><a href="../qingdao/">青岛 · 红瓦帆影</a></p><p><a href="../tokyo/">东京 · 隅田暮樱</a></p><p><a href="../paris/">巴黎 · 塞纳金梦</a></p><p><a href="../london/">伦敦 · 泰晤士来信</a></p><p><a href="../newyork/">纽约 · 哈德逊微光</a></p><p><a href="../sydney/">悉尼 · 白帆入港</a></p></noscript><div id="grid"></div>
+<footer><a href="../">← TinyCity 首页</a><span>微城游记 · 第三辑　原生 WebGL2　单城可离线打开</span><a href="../guangzhou/">广州 · 珠江入画 ↗</a></footer>
+</main><script src="atlas.js"></script><script>
+const $=q=>document.querySelector(q),idx=n=>String(n+1).padStart(2,'0')
+let pos=4,cat=0,look=0
+function feature(dir=0){
+ pos=(pos+dir+15)%15
+ const c=cities[pos],src='plates/'+c.id+'.webp'
+ $('#pair').href='compare#'+c.id
+ $('#mainImage').src=src;$('#mainImage').alt=c.name+' · '+c.title
+ $('#feature').style.setProperty('--bg','url('+src+')')
+ $('#lead').innerHTML='<small>'+c.name+'　/　'+c.en+'</small><h1>'+c.title+'</h1><p>'+c.notes+'</p><a id="enter" href="../'+c.id+'/">走进'+c.name+' <span>↗</span></a>'
+ $('#turn small').textContent=idx(pos)+' / 15'
 }
-</script></body></html>
+function grid(){
+ let [k,url]=[['',''],['-night','?env=night'],['-district','?view=district'],['-detail','?view=detail'],['-encore','?view=encore']][look]
+ $('#grid').innerHTML=cities.filter(c=>!cat||c.domestic===(cat===1)).map(c=>{
+ let h='../'+c.id+'/',v=c.views[k.slice(1)]||c.views.story
+ return '<article id="'+c.id+'"><a class="photo" href="'+h+url+'"><img src="plates/'+c.id+k+'.webp" loading="lazy" alt="'+c.name+' · '+(look>1?v[0]:c.title)+'"><span>进入场景 ↗</span></a><div class="title"><h3><a href="'+h+'">'+c.name+'</a><small class="en">'+c.en+'</small></h3><span>'+c.title+'</span></div><p>'+v[1]+'</p><div class="links"><a href="'+h+'?view=story">'+c.views.story[0]+' ↗</a><a href="compare'+(look?'?look='+(look===4?'story':k.slice(1)):'')+'#'+c.id+'">对照广州</a><a download="'+c.name+' · '+c.title+'.html" href="'+h+'">下载 <b>'+c.kb+' KiB</b> ↓</a></div></article>'
+ }).join('')
+}
+for(let id of ['area','look']){
+ const buttons=[...$('#'+id).querySelectorAll('button')]
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(t=>t.setAttribute('aria-pressed',b===t));if(id==='area')cat=i;else look=i
+ if(id==='area')history.replaceState(null,'',location.pathname+['','#zh','#world'][i])
+ grid()})
+ buttons[0].setAttribute('aria-pressed','true')
+}
+$('#turn button').onclick=()=>feature(-1);$('#turn button:last-child').onclick=()=>feature(1);feature()
+if(['#zh','#world'].includes(location.hash))$('#area').querySelectorAll('button')[location.hash==='#zh'?1:2].click()
+else grid()
+</script></html>

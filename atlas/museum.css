@@ -1,0 +1,35 @@
+:root{--paper:#f6f3eb;--ink:#252720;--terra:#a63c24;--soft:#64685c;--line:#d4d2c6;--serif:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.23;letter-spacing:.035em}
+a,button,select{color:inherit;font:inherit;text-decoration:none}
+button,select{background:none;border:none;padding:0;cursor:pointer}
+a:hover,button:hover{color:var(--terra)}
+:focus-visible{outline:3px solid #ef882b;outline-offset:4px}
+.wrap{width:min(89%,1470px);margin:auto}
+header,nav,footer,.bar,.brand,.tabs,.buttons,.title{display:flex;align-items:center;gap:22px}
+header,footer,.bar,.title{justify-content:space-between}
+header{height:74px}
+.brand{font:700 22px var(--serif);letter-spacing:.105em;gap:12px}
+.brand svg{width:33px;height:38px}
+.brand small,small,.en,.index{font:500 11px/1.5 "SF Mono","Menlo",monospace;letter-spacing:.14em;text-transform:uppercase}
+.brand small{display:block;font-size:9px;letter-spacing:.24em;margin-top:2px}
+nav{font-size:14px;gap:32px}
+nav a:last-child{display:flex;align-items:center;gap:7px}
+nav svg{width:15px;stroke:currentColor;fill:none}
+footer{font-size:13px;color:var(--soft);border-top:1px solid var(--line);margin:42px 0 0;padding:25px 0 45px}
+footer a:hover{text-decoration:underline}
+.tabs{gap:20px}
+.tabs button{font-size:14px;color:var(--soft);border-bottom:2px solid transparent;padding:8px 0}
+.tabs [aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--terra)}
+.tabs button:hover{color:var(--terra)}
+h2{font-size:clamp(26px,2.3vw,34px)}
+.index{color:var(--terra)}
+.size{color:var(--soft);font:12px Menlo,monospace}
+.spread{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.pill{background:var(--ink);color:var(--paper);border-radius:24px;font-weight:500;display:inline-flex;padding:11px 21px;gap:20px;align-items:center;justify-content:center}
+.pill:hover{background:var(--terra);color:white}
+@media(max-width:740px){header{height:64px}.brand{font-size:18px;gap:8px}.brand svg{width:27px;height:33px}.brand small{font-size:8px}.wrap{width:91%}nav{gap:18px;font-size:13px}.tabs{gap:16px}.tabs button{font-size:13px}.bar{align-items:flex-start;flex-direction:column;gap:10px}footer{align-items:flex-start;flex-direction:column;gap:8px}.en{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
