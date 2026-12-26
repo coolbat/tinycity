@@ -91,11 +91,11 @@ footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--border);displ
 footer a{color:var(--cyan);text-decoration:none}footer a:hover{text-decoration:underline}
 @media (max-width:720px){.head-r{align-items:flex-start}.sub{text-align:left}.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.stage img{animation:none !important}.stage img:first-child{opacity:1}}
-.riverlight .go a{color:inherit;text-decoration:none}
-.riverlight .go .open::after{content:"";position:absolute;inset:0;z-index:4}
-.riverlight .go .compare{position:relative;z-index:5;color:#e2dcea;border-bottom:1px solid #e2dcea66;padding:2px 0;font-weight:500}
-.riverlight .go .compare:hover{color:#fff;border-color:#fff}
-.riverlight:focus-within{border-color:var(--accent)}
+.with-compare .go a{color:inherit;text-decoration:none}
+.with-compare .go .open::after{content:"";position:absolute;inset:0;z-index:4}
+.with-compare .go .compare{position:relative;z-index:5;color:#e2dcea;border-bottom:1px solid #e2dcea66;padding:2px 0;font-weight:500}
+.with-compare .go .compare:hover{color:#fff;border-color:#fff}
+.with-compare:focus-within{border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -123,7 +123,7 @@ footer a{color:var(--cyan);text-decoration:none}footer a:hover{text-decoration:u
   </header>
 
   <main class="grid">
-    <article class="card riverlight" style="--accent:#ffba78;--d:-1s">
+    <article class="card with-compare" style="--accent:#ffba78;--d:-1s">
       <div class="stage s3">
         <img src="./previews/riverlight-1.jpg" alt="落日下的重庆半岛与两江交汇处" loading="eager">
         <img src="./previews/riverlight-2.jpg" alt="千厮门大桥上空的烟花" loading="lazy">
@@ -241,28 +241,28 @@ footer a{color:var(--cyan);text-decoration:none}footer a:hover{text-decoration:u
       </div>
     </a>
 
-    <a class="card" href="./guangzhou/" style="--accent:#ff7b54;--d:-3.6s">
+    <article class="card with-compare" style="--accent:#ff7b54;--d:-3.6s">
       <div class="stage s2">
         <img src="./previews/guangzhou-1.jpg" alt="广州珠江新城与广州塔夜景" loading="eager">
         <img src="./previews/guangzhou-2.jpg" alt="广州珠江新城与广州塔日间全景" loading="lazy">
         <div class="stage-top">
           <span class="pill-live"><i></i>珠江夜景 · 小蛮腰</span>
-          <span class="badge">珠江两岸 V4</span>
+          <span class="badge">原生 WebGL2 · 168 KB</span>
         </div>
         <span class="stage-cta">进入 3D 实时场景 →</span>
       </div>
       <div class="body">
         <div>
-          <div class="title">广州 · 珠江新城 V4</div>
-          <div class="en">Guangzhou in Box V4</div>
-          <p class="desc">广州塔小蛮腰、海心沙、猎德大桥、珠江新城东西双塔与花城广场微缩城市盒 V4 最新版。</p>
+          <div class="title">广州 · 珠江入画</div>
+          <div class="en">Guangzhou in Box · V4</div>
+          <p class="desc">乘画舫看珠江新城和广州塔，走进南岸骑楼喝早茶、逛书店。入夜回到江边，看烟花点亮两岸。</p>
           <div class="meta">
-            <span class="tag">广州塔</span><span class="tag">珠江夜景</span><span class="tag">V4 最新版</span>
+            <span class="tag">广州塔</span><span class="tag">骑楼街巷</span><span class="tag">珠江花火</span>
           </div>
         </div>
-        <div class="go"><span>探索羊城珠江</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+        <div class="go"><a class="open" href="./guangzhou/">漫游珠江入画 →</a><a class="compare" href="./guangzhou/compare.html">与 Three.js 同帧对照</a></div>
       </div>
-    </a>
+    </article>
   </main>
 
   <footer>

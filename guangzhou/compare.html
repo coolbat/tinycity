@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1120">
+<title>珠江入画 · 同帧对照 | TinyCity</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ivory:#fff1da;--gold:#ffc57a;--muted:#bcbacc;--line:#ffffff24;--p:50%}
+body{margin:0;color:var(--ivory);background:#0e1120;font:14px system-ui,"PingFang SC",sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header,footer,nav,.row{display:flex;align-items:center;gap:16px}
+header,footer{justify-content:space-between;padding:16px clamp(16px,3.3vw,56px)}
+header{border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--gold)}
+h1{font:600 23px/1.15 "Songti SC",serif;letter-spacing:.09em;margin:0}
+small,.back{color:var(--muted);font-size:12px;letter-spacing:.05em}
+header .row{flex-shrink:0}.back{padding-right:16px;border-right:1px solid var(--line)}
+nav{min-width:0;gap:6px;overflow:auto;scrollbar-width:none}
+button,.save{font:inherit;color:inherit;background:none;border:1px solid transparent;white-space:nowrap;border-radius:30px;padding:8px 14px;cursor:pointer}
+button:hover,.save{border-color:var(--line)}
+button[aria-pressed=true]{color:var(--gold);border-color:#ffc57a66;background:#ffc57a11}
+main{position:relative;isolation:isolate;flex:1;min-height:300px;overflow:hidden;background:#14182d}
+canvas,iframe,input{position:absolute;inset:0;border:0;width:100%;height:100%;margin:0}
+iframe{visibility:hidden;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+#bar{position:absolute;left:var(--p);top:0;bottom:0;width:1px;background:#fff4dfab;pointer-events:none;box-shadow:0 0 4px #0004}
+#bar b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:39px;height:39px;border-radius:50%;border:1px solid #fff6e8;background:#15132bbb;font:19px sans-serif}
+input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+input:focus-visible~#bar b{outline:3px solid #ffd898}
+.label,output{position:absolute;background:#0d1021c9;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:9px;padding:9px 14px;box-shadow:0 5px 22px #08091e24}
+.label{top:18px;display:grid;gap:4px;z-index:2;font-weight:600}
+.label small{font-weight:400;letter-spacing:.03em}
+#openThree{left:3%}#openGL{right:3%;text-align:right;color:var(--gold)}
+output{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;font:12px/1.4 system-ui;pointer-events:none;font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:13px;gap:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+footer strong{color:var(--gold);font-weight:500}
+footer .row{gap:6px;flex-wrap:wrap;justify-content:center}footer strong{white-space:nowrap;padding:6px}
+.save{color:var(--ivory)}
+@media(max-width:920px){
+header{align-items:stretch;flex-direction:column;gap:12px;padding:14px 15px 10px}h1{font-size:19px}
+nav{margin-right:-15px;gap:4px;padding-right:12px}
+button,.save{padding:7px 9px;font-size:13px}footer .save{font-size:12px;padding:7px 4px}
+footer{padding:12px 14px calc(12px + env(safe-area-inset-bottom));justify-content:center;font-size:12px}
+.label{padding:7px 10px;font-size:13px;top:10px}.label small{font-size:11px}
+output{padding:8px 10px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<header><div class="row"><a class="back" href="../">‹ TinyCity</a><h1>珠江入画</h1><small>同帧对照</small></div>
+<nav aria-label="切换对照镜头"></nav></header>
+<main>
+<canvas id="right" aria-label="原生 WebGL2 画面"></canvas>
+<canvas id="left" aria-label="Three.js 画面"></canvas>
+<input type="range" min="0" max="100" value="50" step=".1" aria-label="左右拖动对照两版">
+<div id="bar"><b>‹ ›</b></div>
+<a id="openThree" class="label" href="three.html">Three.js ↗<small>原版 649,072 B</small></a>
+<a id="openGL" class="label" href="./">原生 WebGL2 ↗<small>167,975 B</small></a>
+<output aria-live="polite">正在渲染两版画面…</output>
+</main>
+<footer><span>左右拖动对照 · 左侧为 Three.js 原版加定格功能</span><div class="row"><strong><a href="pocket.html">体验便携版 ↗</a></strong><a class="save" download="珠江入画-WebGL2.html" href="./">下载标准版</a><a class="save" download="珠江入画-便携版.html" href="pocket.html">下载便携版 79.94 KB</a></div></footer>
+<script>
+const $=s=>document.querySelector(s),stage=$('main'),slider=$('input'),out=$('output');
+slider.oninput=()=>stage.style.setProperty('--p',slider.value+'%');
+const shots=[
+ ['珠江全景','overview','golden'],['南岸骑楼','street','morning'],['茶楼早市','rooms','golden'],
+ ['一盅两件','tea','morning'],['巷口书店','books','golden'],['街边留影','walk','golden'],
+ ['天台花园','roof','night'],['珠江花火','overview','night','&show=fire&still=6']
+];
+let selected=0,revision=0,timer,running=false;
+for(let [i,[name]] of shots.entries()){
+ const b=document.createElement('button');b.textContent=name;
+ b.onclick=()=>{selected=i;requestShot()};$('nav').append(b)
+}
+function requestShot(){
+ revision++;clearTimeout(timer);timer=setTimeout(paint,100);
+ for(let [i,b] of [...$('nav').children].entries())b.setAttribute('aria-pressed',i===selected);
+ out.textContent='正在渲染 · '+shots[selected][0]
+}
+async function capture(src,w,h){
+ const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+ try{
+  await new Promise((ok,fail)=>{f.onload=ok;f.onerror=fail;f.src=src;stage.append(f)});
+  const child=f.contentWindow;
+  if(!child.__CITY__?.ready||child.__CITY__.city!=='Guangzhou'||child.__CITY__.engine!==(src.startsWith('three-')?'three':'webgl2'))throw Error('未能载入场景');
+  const c=child.document.querySelector('canvas');
+  const buf=document.createElement('canvas');buf.width=w;buf.height=h;
+  const ctx=buf.getContext('2d');ctx.drawImage(c,0,0,w,h);
+  const data=ctx.getImageData(0,0,w,h);
+  if(!data.data.some((v,i)=>i%4===1&&v>30))throw Error('画面为空，请刷新后重试');
+  c.getContext('webgl2').getExtension('WEBGL_lose_context')?.loseContext();
+  return data;
+ }finally{f.remove()}
+}
+async function paint(){
+ if(running)return;
+ running=true;
+ const current=revision,[,view,env,show=""]=shots[selected],t=3,w=stage.clientWidth,h=stage.clientHeight;
+ const args='?view='+view+'&env='+env+'&t='+t+show;
+ $('#openGL').href='./'+args;
+ try{
+  if(location.protocol==='file:')throw Error('请通过 TinyCity 网站打开同帧对照');
+  const a=await capture('three-still.html'+args+'&render=1',w,h);
+  if(current!==revision)return;
+  const b=await capture('./'+args+'&render=1',w,h);
+  if(current!==revision)return;
+  let changed=0;
+  for(let i=0;i<a.data.length;i+=4)if(a.data[i]!==b.data[i]||a.data[i+1]!==b.data[i+1]||a.data[i+2]!==b.data[i+2])changed++;
+  for(const [id,img] of [['#left',a],['#right',b]]){
+   const c=$(id);c.width=w;c.height=h;c.getContext('2d').putImageData(img,0,0)
+  }
+  out.textContent=t.toFixed(2)+' s　·　'+w+' × '+h+'　·　差异 '+changed.toLocaleString()+' 像素'
+ }catch(e){out.textContent=e.message||'渲染失败，请点击版本名单独查看'}
+ finally{running=false;if(current!==revision){clearTimeout(timer);timer=setTimeout(paint,80)}}
+}
+// Save the actual HTML bytes. Static hosts can redirect *.html to an
+// extensionless URL, losing the attachment name on some browsers.
+for(const a of document.querySelectorAll('a.save')){
+ a.onclick=async e=>{
+  if(location.protocol==='file:'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  if(a.ariaBusy==='true')return;
+  const caption=a.textContent;a.ariaBusy='true';a.textContent='正在读取…';
+  try{
+   const r=await fetch(a.href);
+   if(!r.ok)throw Error();
+   const data=await r.blob();
+   if(data.size!==(a.href.includes('pocket')?79937:167975))throw Error();
+   const expected=a.href.includes('pocket')?'a242393f17f50c7357ce18b631f1fd007b744bceca79de2d8c871793fefc34ef':'652f02e75e5416d596b35c4ae0c16216185bf65b9d5ed521f5e61f5e7a7848a2';
+   const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await data.arrayBuffer()));
+   if(Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')!==expected)throw Error();
+   const file=document.createElement('a');
+   file.href=URL.createObjectURL(data);file.download=a.download;
+   document.body.append(file);file.click();file.remove();
+   setTimeout(()=>URL.revokeObjectURL(file.href),30000);
+   a.textContent=data.size.toLocaleString()+' B';
+  }catch{a.textContent='请重试下载'}
+  finally{a.ariaBusy='false';setTimeout(()=>a.textContent=caption,2300)}
+ }
+}
+new ResizeObserver(requestShot).observe(stage);
+</script></body></html>
