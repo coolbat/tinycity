@@ -113,5 +113,27 @@ async function paint(){
  }catch(e){out.textContent=e.message||'渲染失败，请点击版本名单独查看'}
  finally{running=false;if(current!==revision){clearTimeout(timer);timer=setTimeout(paint,80)}}
 }
+// Save the actual HTML bytes. Static hosts can redirect *.html to an
+// extensionless URL, losing the attachment name on some browsers.
+for(const a of document.querySelectorAll('a.save')){
+ a.onclick=async e=>{
+  if(location.protocol==='file:'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  if(a.ariaBusy==='true')return;
+  const caption=a.textContent;a.ariaBusy='true';a.textContent='正在读取…';
+  try{
+   const r=await fetch(a.href);
+   if(!r.ok)throw Error();
+   const data=await r.blob();
+   if(data.size!==(a.href.includes('pocket')?75864:126139))throw Error();
+   const file=document.createElement('a');
+   file.href=URL.createObjectURL(data);file.download=a.download;
+   document.body.append(file);file.click();file.remove();
+   setTimeout(()=>URL.revokeObjectURL(file.href),30000);
+   a.textContent=data.size.toLocaleString()+' B';
+  }catch{a.textContent='请重试下载'}
+  finally{a.ariaBusy='false';setTimeout(()=>a.textContent=caption,2300)}
+ }
+}
 new ResizeObserver(requestShot).observe(stage);
 </script></body></html>
