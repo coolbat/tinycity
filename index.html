@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TinyCity · 3D 微缩城市盒博物馆</title>
-<meta name="description" content="Zero-dependency pure WebGL2 + GLSL interactive 3D voxel city dioramas: Chongqing Hongyadong, Cyber Penglai, Shanghai Bund, Shanghai Bell Jar & Guangzhou.">
+<meta name="description" content="在 3D 微缩城市里逛重庆洪崖洞、看两江烟花、乘船夜游珠江，探索上海外滩与赛博蓬莱。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b121c'/%3E%3Cpath fill='none' stroke='%2336f2e8' stroke-width='2' d='M16 4l11 6v12l-11 6-11-6V10z'/%3E%3Cpath fill='none' stroke='%23f5c842' stroke-width='1.8' d='M16 4v24M5 10l11 6 11-6'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -91,6 +91,11 @@ footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--border);displ
 footer a{color:var(--cyan);text-decoration:none}footer a:hover{text-decoration:underline}
 @media (max-width:720px){.head-r{align-items:flex-start}.sub{text-align:left}.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.stage img{animation:none !important}.stage img:first-child{opacity:1}}
+.riverlight .go a{color:inherit;text-decoration:none}
+.riverlight .go .open::after{content:"";position:absolute;inset:0;z-index:4}
+.riverlight .go .compare{position:relative;z-index:5;color:#e2dcea;border-bottom:1px solid #e2dcea66;padding:2px 0;font-weight:500}
+.riverlight .go .compare:hover{color:#fff;border-color:#fff}
+.riverlight:focus-within{border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -105,7 +110,7 @@ footer a{color:var(--cyan);text-decoration:none}footer a:hover{text-decoration:u
       </div>
       <div>
         <h1>微缩城市盒 · TinyCity</h1>
-        <p>Pure WebGL2 + GLSL 3D Voxel Dioramas</p>
+        <p>Interactive 3D City Dioramas</p>
       </div>
     </div>
     <div class="head-r">
@@ -113,11 +118,34 @@ footer a{color:var(--cyan);text-decoration:none}footer a:hover{text-decoration:u
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         <span>GitHub · coolbat/tinycity</span>
       </a>
-      <p class="sub">零外部依赖、纯 WebGL2 + GLSL 实时渲染的交互式 3D 体素城市微缩模型合集。支持昼夜天气、光影秀、720 无人机、第一人称乘骑与电影导览。</p>
+      <p class="sub">每座微缩城市都能独立打开。沿江看灯火，跟着列车穿楼，走进街边小店。可切换昼夜天气、乘骑视角与电影导览。</p>
     </div>
   </header>
 
   <main class="grid">
+    <article class="card riverlight" style="--accent:#ffba78;--d:-1s">
+      <div class="stage s3">
+        <img src="./previews/riverlight-1.jpg" alt="落日下的重庆半岛与两江交汇处" loading="eager">
+        <img src="./previews/riverlight-2.jpg" alt="千厮门大桥上空的烟花" loading="lazy">
+        <img src="./previews/riverlight-3.jpg" alt="九宫格老火锅旁的食客" loading="lazy">
+        <div class="stage-top">
+          <span class="pill-live"><i></i>实机多视角预览</span>
+          <span class="badge">原生 WebGL2 · 126 KB</span>
+        </div>
+        <span class="stage-cta">进入 3D 实时场景 →</span>
+      </div>
+      <div class="body">
+        <div>
+          <div class="title">重庆 · 两江灯火</div>
+          <div class="en">Chongqing Riverlight</div>
+          <p class="desc">从江北嘴望向层层亮灯的洪崖洞，乘游船穿过千厮门大桥。沿石阶走进临江小店，等一锅红汤翻滚，再回到江边看烟花。</p>
+          <div class="meta">
+            <span class="tag">24 个视角</span><span class="tag">10 间小店</span><span class="tag">江上烟花</span>
+          </div>
+        </div>
+        <div class="go"><a class="open" href="./riverlight/">漫游两江灯火 →</a><a class="compare" href="./riverlight/compare.html">与 Three.js 同帧对照</a></div>
+      </div>
+    </article>
     <a class="card" href="./chongqing/" style="--accent:#f5b638;--d:0s">
       <div class="stage s3">
         <img src="./previews/chongqing-1.jpg" alt="重庆洪崖洞 11 层吊脚楼夜景近景" loading="eager">
@@ -238,7 +266,7 @@ footer a{color:var(--cyan);text-decoration:none}footer a:hover{text-decoration:u
   </main>
 
   <footer>
-    <span>TinyCity · Built with pure WebGL2 &amp; GLSL · <a href="https://github.com/coolbat/tinycity" target="_blank" rel="noopener noreferrer">github.com/coolbat/tinycity</a></span>
+    <span>TinyCity · Built with WebGL2 &amp; GLSL · <a href="https://github.com/coolbat/tinycity" target="_blank" rel="noopener noreferrer">github.com/coolbat/tinycity</a></span>
     <span>拖拽旋转 · 滚轮缩放 · 右键平移 · 点击地标查看故事</span>
   </footer>
 </div>
