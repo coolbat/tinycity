@@ -1,4 +1,4 @@
-# VoxelCity
+# TinyCity
 
 Pure WebGL2 + GLSL zero-dependency interactive 3D voxel city dioramas.
 
