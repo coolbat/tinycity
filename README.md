@@ -4,11 +4,11 @@ Self-contained interactive miniature cities rendered with WebGL2 and GLSL.
 
 ## 微城游记 · 第三辑 · Fifteen cities
 
-[Open the illustrated atlas](https://tinycity.pages.dev/atlas/) or [download all fifteen cities for offline viewing](https://tinycity.pages.dev/atlas/tinycity-15.zip). Each city is an independent native WebGL2 page with embedded GLSL, four landmarks and 15–20 guided views. Landmarks, waterways and transit routes are artistic interpretations. The gallery offers SHA-256 checked individual HTML downloads and a [side-by-side view with Guangzhou](https://tinycity.pages.dev/atlas/compare#nanjing).
+[Open the illustrated atlas](https://tinycity.pages.dev/atlas/) or [download all fifteen cities for offline viewing](https://tinycity.pages.dev/atlas/tinycity-15.zip). Each city is an independent native WebGL2 page with embedded GLSL, four landmarks and 15–43 guided views. Landmarks, waterways and transit routes are artistic interpretations. The gallery offers SHA-256 checked individual HTML downloads and a [side-by-side view with Guangzhou](https://tinycity.pages.dev/atlas/compare#nanjing).
 
 | City | Landmarks | Standalone HTML (bytes) |
 | --- | --- | ---: |
-| [北京 · 金瓦映丹宸](https://tinycity.pages.dev/beijing/) | 天坛 · 祈年殿、太和殿、佛香阁、央视总部 | 129078 |
+| [北京 · 金瓦映丹宸](https://tinycity.pages.dev/beijing/) | 天坛 · 祈年殿、太和殿、佛香阁、央视总部 | 266123 |
 | [西安 · 长安灯市](https://tinycity.pages.dev/xian/) | 大雁塔、西安钟楼、永宁门、紫云楼 | 130731 |
 | [南京 · 秦淮灯影](https://tinycity.pages.dev/nanjing/) | 紫峰大厦、阅江楼、大报恩寺塔、中华门 | 121653 |
 | [苏州 · 姑苏听雨](https://tinycity.pages.dev/suzhou/) | 虎丘塔、东方之门、荷风四面亭、普明宝塔 | 122955 |
